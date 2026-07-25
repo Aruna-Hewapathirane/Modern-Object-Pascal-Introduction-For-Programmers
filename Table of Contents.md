@@ -1,163 +1,90 @@
-# Modern Object Pascal Introduction for Programmers
-
-**Author:** Michalis Kamburelis
-
-## Table of Contents
-
-1. [Why this book](#1-why-this-book)
-
-2. [Basics](#2-basics)
-
-   2.1. [Hello world program](#21-hello-world-program)  
-   
-   2.2. [Compilers and FPC syntax modes](#22-compilers-and-fpc-syntax-modes)  
-   
-   2.3. [Functions, procedures, primitive types](#23-functions-procedures-primitive-types)  
-   
-   2.4. [Testing (if)](#24-testing-if)  
-   
-   2.5. [Logical, relational and bit-wise operators](#25-logical-relational-and-bit-wise-operators)  
-   
-   2.6. [Testing single expression for multiple values (case)](#26-testing-single-expression-for-multiple-values-case)  
-   
-   2.7. [Enumerated and ordinal types, sets and constant-length arrays](#27-enumerated-and-ordinal-types-sets-and-constant-length-arrays)  
-   
-   2.8. [Loops (for, while, repeat, for .. in)](#28-loops-for-while-repeat-for--in)  
-   
-   2.9. [Output, logging](#29-output-logging)  
-   
-   2.10. [Converting to a string](#210-converting-to-a-string)
-
-
-3. [Units](#3-units)
-
-   3.1. [Overview](#31-overview)
-   
-   3.2. [Extensions used for units and programs](#32-extensions-used-for-units-and-programs)
-   
-   3.3. [Initialization and finalization](#33-initialization-and-finalization)
-   
-   3.4. [Units using each other](#34-units-using-each-other)
-   
-   3.5. [Qualifying identifiers with unit name](#35-qualifying-identifiers-with-unit-name)
-   
-   3.6. [Exposing one unit identifiers from another](#36-exposing-one-unit-identifiers-from-another)
-
-
-4. [Classes](#4-classes)
-
-   4.1. [Basics](#41-basics)
-   
-   4.2. [Inheritance, virtual methods, override, reintroduce](#42-inheritance-virtual-methods-override-reintroduce)
-   
-   4.3. [Classes and class instances, constructors, destructors](#43-classes-and-class-instances-constructors-destructors)
-   
-   4.4. [Testing class (is), typecasting (as, TMyClass(X))](#44-testing-class-is-typecasting-as-tmyclassx)
-
-
----
-
-## About This Book
-
-**Modern Object Pascal Introduction for Programmers** is a guide to learning modern Object Pascal using Free Pascal Compiler (FPC).
-
-It introduces programmers to:
-
-- Object Pascal syntax
-- Free Pascal compiler modes
-- Procedures and functions
-- Units and modular programming
-- Classes and object-oriented programming
-- Inheritance and polymorphism
-- Type casting and runtime type checking
-
-- Modern Object Pascal Introduction for
+Modern Object Pascal Introduction for
 Programmers
 Michalis Kamburelis
 Table of Contents
-1. Why this book ....................................................................................................... 3
-2. Basics .................................................................................................................... 4
-2.1. "Hello world" program ................................................................................. 4
-2.2. Compilers and FPC "syntax modes" .......................................................... 5
-2.3. Functions, procedures, primitive types ....................................................... 6
-2.4. Testing (if) ................................................................................................... 8
-2.5. Logical, relational and bit-wise operators .................................................. 10
-2.6. Testing single expression for multiple values (case) ................................. 11
-2.7. Enumerated and ordinal types and sets and constant-length arrays ......... 12
-2.8. Loops (for, while, repeat, for .. in) ............................................................ 13
-2.9. Output, logging ......................................................................................... 16
-2.10. Converting to a string ............................................................................. 17
-3. Units .................................................................................................................... 18
-3.1. Overview ................................................................................................... 18
-3.2. Extensions used for units and programs .................................................. 20
-3.3. Initialization and finalization ...................................................................... 20
-3.4. Units using each other .............................................................................. 21
-3.5. Qualifying identifiers with unit name ......................................................... 22
-3.6. Exposing one unit identifiers from another ............................................... 25
-4. Classes ............................................................................................................... 26
-4.1. Basics ....................................................................................................... 26
-4.2. Inheritance, virtual methods, override, reintroduce ................................... 27
-4.3. Classes and class instances, constructors, destructors ............................ 29
-4.4. Testing class (is), typecasting (as, TMyClass(X)) ..................................... 31
-4.5. Properties .................................................................................................. 33
-4.6. Exceptions - Quick Example ..................................................................... 36
-4.7. Visibility specifiers ..................................................................................... 37
-4.8. Default ancestor ........................................................................................ 37
-4.9. Self ............................................................................................................ 37
-4.10. Calling inherited method ......................................................................... 38
+# 1. Why this book ....................................................................................................... 3
+# 2. Basics .................................................................................................................... 4
+## 2.1. "Hello world" program ................................................................................. 4
+## 2.2. Compilers and FPC "syntax modes" .......................................................... 5
+## 2.3. Functions, procedures, primitive types ....................................................... 6
+## 2.4. Testing (if) ................................................................................................... 8
+## 2.5. Logical, relational and bit-wise operators .................................................. 10
+## 2.6. Testing single expression for multiple values (case) ................................. 11
+## 2.7. Enumerated and ordinal types and sets and constant-length arrays ......... 12
+## 2.8. Loops (for, while, repeat, for .. in) ............................................................ 13
+## 2.9. Output, logging ......................................................................................... 16
+## 2.10. Converting to a string ............................................................................. 17
+# 3. Units .................................................................................................................... 18
+## 3.1. Overview ................................................................................................... 18
+## 3.2. Extensions used for units and programs .................................................. 20
+## 3.3. Initialization and finalization ...................................................................... 20
+## 3.4. Units using each other .............................................................................. 21
+## 3.5. Qualifying identifiers with unit name ......................................................... 22
+## 3.6. Exposing one unit identifiers from another ............................................... 25
+# 4. Classes ............................................................................................................... 26
+## 4.1. Basics ....................................................................................................... 26
+## 4.2. Inheritance, virtual methods, override, reintroduce ................................... 27
+## 4.3. Classes and class instances, constructors, destructors ............................ 29
+## 4.4. Testing class (is), typecasting (as, TMyClass(X)) ..................................... 31
+## 4.5. Properties .................................................................................................. 33
+## 4.6. Exceptions - Quick Example ..................................................................... 36
+## 4.7. Visibility specifiers ..................................................................................... 37
+## 4.8. Default ancestor ........................................................................................ 37
+## 4.9. Self ............................................................................................................ 37
+## 4.10. Calling inherited method ......................................................................... 38
 1
 Modern Object Pascal Introduction for Programmers
-4.11. Virtual methods, override and reintroduce .............................................. 41
-5. Freeing classes ................................................................................................... 45
-5.1. Remember to free the class instances ..................................................... 45
-5.2. How to free ............................................................................................... 45
-5.3. Manual and automatic freeing .................................................................. 47
-5.4. The virtual destructor called Destroy ........................................................ 50
-5.5. Free notification ........................................................................................ 51
-5.6. Free notification observer (Castle Game Engine) ..................................... 53
-6. Exceptions ........................................................................................................... 55
-6.1. Overview ................................................................................................... 55
-6.2. Raising ...................................................................................................... 56
-6.3. Catching .................................................................................................... 57
-6.4. Finally (doing things regardless of whether an exception occurred) .......... 60
-6.5. How the exceptions are displayed by various libraries ............................. 63
-7. Run-time library ................................................................................................... 64
-7.1. Input/output using streams ....................................................................... 64
-7.2. Containers (lists, dictionaries) using generics ........................................... 66
-7.3. Cloning: TPersistent.Assign ...................................................................... 72
-8. Various language features .................................................................................. 77
-8.1. Local (nested) routines ............................................................................. 77
-8.2. Callbacks (aka events, aka pointers to functions, aka procedural
+## 4.11. Virtual methods, override and reintroduce .............................................. 41
+# 5. Freeing classes ................................................................................................... 45
+## 5.1. Remember to free the class instances ..................................................... 45
+## 5.2. How to free ............................................................................................... 45
+## 5.3. Manual and automatic freeing .................................................................. 47
+## 5.4. The virtual destructor called Destroy ........................................................ 50
+## 5.5. Free notification ........................................................................................ 51
+## 5.6. Free notification observer (Castle Game Engine) ..................................... 53
+# 6. Exceptions ........................................................................................................... 55
+## 6.1. Overview ................................................................................................... 55
+## 6.2. Raising ...................................................................................................... 56
+## 6.3. Catching .................................................................................................... 57
+## 6.4. Finally (doing things regardless of whether an exception occurred) .......... 60
+## 6.5. How the exceptions are displayed by various libraries ............................. 63
+# 7. Run-time library ................................................................................................... 64
+## 7.1. Input/output using streams ....................................................................... 64
+## 7.2. Containers (lists, dictionaries) using generics ........................................... 66
+## 7.3. Cloning: TPersistent.Assign ...................................................................... 72
+# 8. Various language features .................................................................................. 77
+## 8.1. Local (nested) routines ............................................................................. 77
+## 8.2. Callbacks (aka events, aka pointers to functions, aka procedural
 variables) .......................................................................................................... 78
-8.3. Anonymous functions ................................................................................ 81
-8.4. Generics .................................................................................................... 84
-8.5. Overloading ............................................................................................... 86
-8.6. Preprocessor ............................................................................................. 86
-8.7. Records ..................................................................................................... 89
-8.8. Variant records and related concepts ....................................................... 91
-8.9. Old-style objects ....................................................................................... 95
-8.10. Pointers ................................................................................................... 95
-8.11. Operator overloading .............................................................................. 96
-9. Advanced classes features ............................................................................... 101
-9.1. Private and strict private ......................................................................... 101
-9.2. More stuff inside classes and nested classes ......................................... 102
-9.3. Class methods ........................................................................................ 103
-9.4. Class references ..................................................................................... 104
-9.5. Static class methods ............................................................................... 106
-9.6. Class properties and variables ............................................................... 108
+## 8.3. Anonymous functions ................................................................................ 81
+## 8.4. Generics .................................................................................................... 84
+## 8.5. Overloading ............................................................................................... 86
+## 8.6. Preprocessor ............................................................................................. 86
+## 8.7. Records ..................................................................................................... 89
+## 8.8. Variant records and related concepts ....................................................... 91
+## 8.9. Old-style objects ....................................................................................... 95
+## 8.10. Pointers ................................................................................................... 95
+## 8.11. Operator overloading .............................................................................. 96
+# 9. Advanced classes features ............................................................................... 101
+## 9.1. Private and strict private ......................................................................... 101
+## 9.2. More stuff inside classes and nested classes ......................................... 102
+## 9.3. Class methods ........................................................................................ 103
+## 9.4. Class references ..................................................................................... 104
+## 9.5. Static class methods ............................................................................... 106
+## 9.6. Class properties and variables ............................................................... 108
 2
 Modern Object Pascal Introduction for Programmers
-9.7. Class helpers .......................................................................................... 109
-9.8. Should constructors and destructors be virtual? ..................................... 110
-9.9. An exception in constructor .................................................................... 113
-10. Interfaces ........................................................................................................ 115
-10.1. Interfaces GUIDs .................................................................................. 117
-10.2. Typecasting interfaces .......................................................................... 117
-10.3. CORBA and COM types of interfaces .................................................. 121
-10.4. Reference-counted (COM) interfaces ................................................... 123
-10.5. Using COM interfaces with reference-counting disabled ....................... 126
-11. About this document ....................................................................................... 128
-1. Why this book
+## 9.7. Class helpers .......................................................................................... 109
+## 9.8. Should constructors and destructors be virtual? ..................................... 110
+## 9.9. An exception in constructor .................................................................... 113
+# 10. Interfaces ........................................................................................................ 115
+## 10.1. Interfaces GUIDs .................................................................................. 117
+## 10.2. Typecasting interfaces .......................................................................... 117
+## 10.3. CORBA and COM types of interfaces .................................................. 121
+## 10.4. Reference-counted (COM) interfaces ................................................... 123
+## 10.5. Using COM interfaces with reference-counting disabled ....................... 126
+# 11. About this document ....................................................................................... 128
+# 1. Why this book
 I wanted to describe the modern Object Pascal: programming language with classes,
 units, generics, interfaces and other modern features you expect. I wanted to show
 how all the language features, basic and advanced, connect together into a consistent
@@ -196,8 +123,8 @@ Fr0sT-Brutal/awesome-pascal .
 an open-source 3D and 2D game engine using modern Pascal to create games
 on many platforms (Windows, Linux, FreeBSD, macOS, Android, iOS, Nintendo
 Switch, WebGL).
-2. Basics
-2.1. "Hello world" program
+# 2. Basics
+## 2.1. "Hello world" program
 // Just use this line in all modern FPC sources.
 {$ifdef FPC} {$mode objfpc}{$H+}{$J-} {$endif}
 // Below is needed for console programs on Windows,
@@ -233,12 +160,12 @@ library.
 The Pascal compilers come with lots of standard units for networking, GUI, database,
 file formats (XML, json, images…), threading and everything else you may need. I
 already mentioned my cool Castle Game Engine earlier:)
-2.2. Compilers and FPC "syntax modes"
+## 2.2. Compilers and FPC "syntax modes"
 This book, all the text and Pascal examples, has been written to support two modern
 Pascal compilers:
-1. Free Pascal Compiler (FPC), open-source Pascal compiler, used also by the
+# 1. Free Pascal Compiler (FPC), open-source Pascal compiler, used also by the
 Lazarus IDE.
-2. Delphi, a proprietary Pascal compiler from Embarcadero.
+# 2. Delphi, a proprietary Pascal compiler from Embarcadero.
 In this book, we support fully both compilers.
 To complicate matters a bit, FPC compiler has multiple "syntax modes". In this book,
 we decided to show the ObjFpc syntax mode, which is recommended by the FPC
@@ -258,7 +185,7 @@ Delphi. Using {$ifdef FPC_OBJFPC} … {$endif} in some of these cases would
 be more precise, but look even more complicated. If your project targets only one of
 these compilers, you can simplify your code, just pick the variant for your compiler and
 remove the {$ifdef …} , {$endif} stuff.
-2.3. Functions, procedures, primitive types
+## 2.3. Functions, procedures, primitive types
 {$ifdef FPC} {$mode objfpc}{$H+}{$J-} {$endif}
 {$ifdef MSWINDOWS} {$apptype CONSOLE} {$endif}
 program MyProgram;
@@ -341,7 +268,7 @@ begin
  MyCount := CountMe; // use the result of the function, MyCount equals to
  Count which is now 12
 end.
-2.4. Testing (if)
+## 2.4. Testing (if)
 Use if .. then or if .. then .. else to run some code when some condition is
 satisfied. Unlike in the C-like languages, in Pascal you don’t have to wrap the condition
 in parenthesis.
@@ -390,7 +317,7 @@ begin
 end;
 9
 Modern Object Pascal Introduction for Programmers
-2.5. Logical, relational and bit-wise operators
+## 2.5. Logical, relational and bit-wise operators
 The logical operators are called and , or , not , xor . Their meaning is probably
 obvious (search for "exclusive or" if you’re unsure what xor does:)). They take boolean
 arguments, and return a boolean. They can also act as bit-wise operators when both
@@ -432,7 +359,7 @@ if (A <> nil) and A.IsValid then...
 This will work OK, even when A is nil . The keyword nil is a pointer equal
 to zero (when represented as a number). It is called a null pointer in many other
 programming languages.
-2.6. Testing single expression for multiple values (case)
+## 2.6. Testing single expression for multiple values (case)
 If a different action should be executed depending on the value of some expression,
 then the case .. of .. end statement is useful.
 case SomeValue of
@@ -454,7 +381,7 @@ blessing in Pascal. You don’t have to remember to place break instructions. In
 execution, at most one branch of the case is executed, that’s it.
 11
 Modern Object Pascal Introduction for Programmers
-2.7. Enumerated and ordinal types and sets and constant-length
+## 2.7. Enumerated and ordinal types and sets and constant-length
 arrays
 Enumerated type in Pascal is a very nice, opaque type. You will probably use it much
 more often than enums in other languages:)
@@ -502,7 +429,7 @@ begin
  Include(A, akDuck);
  Exclude(A, akDuck);
 end;
-2.8. Loops (for, while, repeat, for .. in)
+## 2.8. Loops (for, while, repeat, for .. in)
 {$ifdef FPC} {$mode objfpc}{$H+}{$J-} {$endif}
 {$ifdef MSWINDOWS} {$apptype CONSOLE} {$endif}
 {$R+} // range checking on - nice for debugging
@@ -541,9 +468,9 @@ Modern Object Pascal Introduction for Programmers
 end.
 About the repeat and while loops:
 There are two differences between these loop types:
-1. The loop condition has an opposite meaning. In while .. do you tell it when to
+# 1. The loop condition has an opposite meaning. In while .. do you tell it when to
 continue, but in repeat .. until you tell it when to stop.
-2. In case of repeat , the condition is not checked at the beginning. So the repeat
+# 2. In case of repeat , the condition is not checked at the beginning. So the repeat
 loop always runs at least once.
 About the for I := … loops:
 The for I := .. to .. do … construction it similar to the C-like for loop.
@@ -612,7 +539,7 @@ begin
 end.
 We didn’t yet explain the concept of classes, so the last example may not be obvious
 to you yet — just carry on, it will make sense later:)
-2.9. Output, logging
+## 2.9. Output, logging
 To simply output strings in Pascal, use the Write or WriteLn routine. The latter
 automatically adds a newline at the end.
 This is a "magic" routine in Pascal. It takes a variable number of arguments and they
@@ -644,7 +571,7 @@ output. On Unix, standard output. On Windows GUI application, log file. On Andro
 the Android logging facility (visible when you use adb logcat ). The use of WriteLn
 should be limited to the cases when you write a command-line application (like a 3D
 model converter / generator) and you know that the standard output is available.
-2.10. Converting to a string
+## 2.10. Converting to a string
 To convert an arbitrary number of arguments to a string (instead of just directly
 outputting them), you have a couple of options.
 • You can convert particular types to strings using specialized functions like
@@ -689,8 +616,8 @@ e.g. you cannot create your own routine MyStringFormatter(…) that would
 also allow the special syntax like Pi:1:4 . For this reason (and also because it
 wasn’t implemented for a long time in major Pascal compilers), this construction
 is not very popular.
-3. Units
-3.1. Overview
+# 3. Units
+## 3.1. Overview
 Units allow you to group common stuff (anything that can be declared), for usage
 by other units and programs. They are equivalent to modules and packages in other
 18
@@ -724,7 +651,7 @@ begin
 end.
 19
 Modern Object Pascal Introduction for Programmers
-3.2. Extensions used for units and programs
+## 3.2. Extensions used for units and programs
 Save the unit file MyUnit as myunit.pas . That is, lowercase with .pas extension.
 Other conventions are possible.
 E.g. FPC allows other file extensions for units. And some people use
@@ -752,7 +679,7 @@ neither description "Lazarus Project" nor "Delphi Project" are strictly
 correct)… But for the sake of simplicity, we recommend the above
 conventions ( .dpr or .lpr ), as they cover the most common
 established practices.
-3.3. Initialization and finalization
+## 3.3. Initialization and finalization
 A unit may also contain initialization and finalization sections. This is the
 code executed when the program starts and ends.
 20
@@ -766,7 +693,7 @@ initialization
 finalization
  WriteLn('Goodbye world!');
 end.
-3.4. Units using each other
+## 3.4. Units using each other
 One unit can also use another unit. Another unit can be used in the interface section,
 or only in the implementation section. The former allows to define new public stuff
 (procedures, types…) on top of another unit’s stuff. The latter is more limited (if you
@@ -803,7 +730,7 @@ to make sure that all dependencies are updated correctly.
 It is OK to make a circular dependency between units when at least one "usage" is only
 in the implementation. So it’s OK for unit A to use unit B in the interface, and then
 unit B to use unit A in the implementation.
-3.5. Qualifying identifiers with unit name
+## 3.5. Qualifying identifiers with unit name
 Different units may define the same identifier. To keep the code simple to read and
 search, you should usually avoid it, but it’s not always possible. In such cases, the last
 unit on the uses clause "wins", which means that the identifiers it introduces hide the
@@ -893,7 +820,7 @@ begin
  // WriteLn(ColorToString(Color));
 end;
 end.
-3.6. Exposing one unit identifiers from another
+## 3.6. Exposing one unit identifiers from another
 Sometimes you want to take an identifier from one unit, and expose it in a new unit.
 The end result should be that using the new unit will make the identifier available in
 the namespace.
@@ -927,8 +854,8 @@ The usual solution is to create trivial "wrapper" functions that simply call the
 from the internal unit, passing the parameters and return values as needed.
 To make this work with global variables, one can use global (unit-level) properties, see
 Section 4.5, “Properties”.
-4. Classes
-4.1. Basics
+# 4. Classes
+## 4.1. Basics
 We have classes. At the basic level, a class is just a container for
 • fields (which is fancy name for "a variable inside a class"),
 • methods (which is fancy name for "a procedure or function inside a class"),
@@ -949,7 +876,7 @@ Modern Object Pascal Introduction for Programmers
 begin
  WriteLn(MyInt + 10);
 end;
-4.2. Inheritance, virtual methods, override, reintroduce
+## 4.2. Inheritance, virtual methods, override, reintroduce
 We have inheritance and virtual methods.
 In the example below, class TMyClassDescendant inherits from class TMyClass .
 The TMyClassDescendant is a descendant of TMyClass , and TMyClass is an
@@ -1016,7 +943,7 @@ a method (declared in ancestor as virtual ) without overriding it (usually you d
 want to do this, unless you know what you’re doing) use reintroduce .
 28
 Modern Object Pascal Introduction for Programmers
-4.3. Classes and class instances, constructors, destructors
+## 4.3. Classes and class instances, constructors, destructors
 Example in the section above shows a class called TMyClass (and another class
 called TMyClassDescendant ). The class is a type, you can also think of it as a
 template. The class itself doesn’t hold any values — there is no memory reserved for
@@ -1105,7 +1032,7 @@ begin
  FreeAndNil(C); // will call C.Destroy
  end;
 end.
-4.4. Testing class (is), typecasting (as, TMyClass(X))
+## 4.4. Testing class (is), typecasting (as, TMyClass(X))
 To test the class of an instance at runtime, use the is operator. To typecast the
 instance to a specific class, use the as operator.
 program is_as;
@@ -1162,12 +1089,12 @@ Modern Object Pascal Introduction for Programmers
 // below is marginally faster
 if A is TMyClass then
  TMyClass(A).CallSomeMethodOfMyClass;
-4.5. Properties
+## 4.5. Properties
 Properties are a very nice "syntactic sugar" to
-1. Make something that looks like a field (can be read and set) but underneath is
+# 1. Make something that looks like a field (can be read and set) but underneath is
 realized by calling a getter and setter methods. The typical usage is to perform
 some side-effect (e.g. redraw the screen) each time some value changes.
-2. Make something that looks like a field, but is read-only. In effect, it’s like a constant
+# 2. Make something that looks like a field, but is read-only. In effect, it’s like a constant
 or a parameter-less function.
 type
  TWebPage = class
@@ -1209,9 +1136,9 @@ method SetColor . But for getting the value, the Color property refers directly 
 the private field FColor . Directly referring to a field is faster than implementing trivial
 getter or setter methods (faster for you, and faster at execution).
 When declaring a property you specify:
-1. Whether it can be read, and how (by directly reading a field, or by using a "getter"
+# 1. Whether it can be read, and how (by directly reading a field, or by using a "getter"
 method).
-2. And, in a similar manner, whether it can be set, and how (by directly writing to a
+# 2. And, in a similar manner, whether it can be set, and how (by directly writing to a
 designated field, or by calling a "setter" method).
 The compiler checks that the types and parameters of indicated fields and methods
 match with the property type. For example, to read an Integer property you have
@@ -1269,7 +1196,7 @@ Modern Object Pascal Introduction for Programmers
 information to the serialization algorithm: "when the constructor finishes, the given
 property has the given value".
 • Whether the property should be stored at all (using the stored keyword).
-4.6. Exceptions - Quick Example
+## 4.6. Exceptions - Quick Example
 We have exceptions. They can be caught with try … except … end clauses, and
 we have finally sections like try … finally … end .
 {$ifdef FPC} {$mode objfpc}{$H+}{$J-} {$endif}
@@ -1302,7 +1229,7 @@ Note that the finally clause is executed even if you exit the block using the Ex
 See the Section 6, “Exceptions” chapter for more in-depth description of exceptions.
 36
 Modern Object Pascal Introduction for Programmers
-4.7. Visibility specifiers
+## 4.7. Visibility specifiers
 As in most object-oriented languages, we have visibility specifiers to hide fields /
 methods / properties.
 The basic visibility levels are:
@@ -1326,15 +1253,15 @@ is like public , but in addition the streaming system knows to handle this.
 Not every field and property type is allowed in the published section (not every
 type can be streamed, and only classes can be streamed from simple fields). Just use
 public if you don’t care about streaming but want something available to all users.
-4.8. Default ancestor
+## 4.8. Default ancestor
 If you don’t declare the ancestor type, every class inherits from TObject .
-4.9. Self
+## 4.9. Self
 The special keyword Self can be used within the class implementation to explicitly
 refer to your own instance. It is equivalent to this from C++, Java and similar
 languages.
 37
 Modern Object Pascal Introduction for Programmers
-4.10. Calling inherited method
+## 4.10. Calling inherited method
 Within a method implementation, if you call another method, then by default you call the
 method of your own class. In the example code below, TMyClass2.MyOtherMethod
 calls MyMethod , which ends up calling TMyClass2.MyMethod .
@@ -1463,7 +1390,7 @@ the "inheritance chain") define it. More about the virtual methods in the sectio
 But the inherited keyword works regardless of whether the method is virtual or not.
 The inherited always means that the compiler starts searching for the method in
 an ancestor, and it makes sense for both virtual and non-virtual methods.
-4.11. Virtual methods, override and reintroduce
+## 4.11. Virtual methods, override and reintroduce
 By default, the methods are not virtual. This is similar to C++, and unlike Java.
 When a method is not virtual, the compiler determines which method to call based on
 the currently declared class type, not based on the actually created class type. The
@@ -1584,8 +1511,8 @@ you will rather want to keep the method virtual, and add the override keyword, t
 making sure that it’s always invoked correctly.
 44
 Modern Object Pascal Introduction for Programmers
-5. Freeing classes
-5.1. Remember to free the class instances
+# 5. Freeing classes
+## 5.1. Remember to free the class instances
 The class instances have to be manually freed, otherwise you get memory leaks.
 We advise to automatically detect memory leaks using:
 • FPC command-line options -gl -gh
@@ -1597,7 +1524,7 @@ You don’t need to free the instances of raised exceptions. Although
 you do create an instance when raising an exception (and it’s a
 perfectly normal class instance). But this class instance is freed
 automatically.
-5.2. How to free
+## 5.2. How to free
 To free the class instance, it’s best to call FreeAndNil(A) from SysUtils unit on
 your class instance. It checks whether A is nil , if not — calls its destructor, and sets
 A to nil . So calling it many times in a row is not an error.
@@ -1654,7 +1581,7 @@ Modern Object Pascal Introduction for Programmers
 Still, FreeAndNil(A) takes care of the most trivial cases, so it’s a good habit to use
 it IMHO. You will appreciate it when debugging some errors, it is nice to easily observe
 " X is already freed, because X is nil now".
-5.3. Manual and automatic freeing
+## 5.3. Manual and automatic freeing
 In many situations, the need to free the instance is not much problem. You just write a
 destructor, that matches a constructor, and deallocates everything that was allocated
 in the constructor (or, more completely, in the whole lifetime of the class). Be careful to
@@ -1768,7 +1695,7 @@ management when inserted as children of another TX3DNode . The root X3D node,
 TX3DRootNode , is in turn usually owned by TCastleSceneCore . Some other
 things also have a simple ownership mechanism — look for parameters and properties
 called OwnsXxx .
-5.4. The virtual destructor called Destroy
+## 5.4. The virtual destructor called Destroy
 As you saw in the examples above, when the class is destroyed, its destructor
 called Destroy is called.
 In theory, you could have multiple destructors, but in practice it’s almost never a good
@@ -1802,7 +1729,7 @@ as "helpers". The instance should always work when created using
 the Create(AOwner: TComponent) constructor, otherwise it will
 not be correctly constructed when streaming. The streaming is used
 e.g. when saving and loading this component on a Lazarus form.
-5.5. Free notification
+## 5.5. Free notification
 If you copy a reference to the instance, such that you have two references to the same
 memory, and then one of them is freed — the other one becomes a "dangling pointer". It
 should not be accessed, as it points to a memory that is no longer allocated. Accessing
@@ -1819,7 +1746,7 @@ begin
  FreeAndNil(Obj1);
  // what happens if we access Obj1 or Obj2 here?
 end;
-1. At the end of this block, the Obj1 is nil . If some code has to access it, it can
+# 1. At the end of this block, the Obj1 is nil . If some code has to access it, it can
 reliably use if Obj1 <> nil then … to avoid calling methods on a freed
 instance, like
 if Obj1 <> nil then
@@ -1831,7 +1758,7 @@ Obj1 field, you will get a clear exception at runtime.
 Modern Object Pascal Introduction for Programmers
 Same goes for calling a virtual method, or calling a non-virtual method that
 accessed a field of a nil instance.
-2. With Obj2 , things are less predictable. It’s not nil , but it’s invalid. Trying
+# 2. With Obj2 , things are less predictable. It’s not nil , but it’s invalid. Trying
 to access a field of a non-nil invalid instance results in an unpredictable
 behavior — maybe an access violation exception, maybe a garbage data returned.
 There are various solutions to it:
@@ -1898,7 +1825,7 @@ begin
  SomeSpecialControl := nil;
  inherited;
 end;
-5.6. Free notification observer (Castle Game Engine)
+## 5.6. Free notification observer (Castle Game Engine)
 In Castle Game Engine we encourage to use TFreeNotificationObserver
 from CastleClassUtils unit instead of directly calling FreeNotification ,
 RemoveFreeNotification and overriding Notification .
@@ -1953,8 +1880,8 @@ begin
  SomeSpecialControl := nil;
 end;
 See https://castle-engine.io/custom_components .
-6. Exceptions
-6.1. Overview
+# 6. Exceptions
+## 6.1. Overview
 Exceptions allow to interrupt the normal execution of the code.
 • At any point within the program, you can raise an exception using the raise
 keyword. In effect the lines of code following the raise … call will not execute.
@@ -1994,7 +1921,7 @@ it yourself.
 In most cases, you just construct the object at the same time when you call raise ,
 like raise ESomethingBadHappened.Create('Description of what
 bad thing happened.') .
-6.2. Raising
+## 6.2. Raising
 If you want to raise your own exception, declare it and call raise … when appropriate:
 type
  EInvalidParameter = class(Exception);
@@ -2022,7 +1949,7 @@ begin
  raise EInvalidParameter.CreateFmt('Invalid parameter %s, space is not
  allowed', [Result]);
 end;
-6.3. Catching
+## 6.3. Catching
 You can catch an exception like this:
 var
  Parameter1, Parameter2, Parameter3: String;
@@ -2122,7 +2049,7 @@ Modern Object Pascal Introduction for Programmers
 Note that, although the exception is an instance of an object, you should never manually
 free it after raising. The compiler will generate proper code that makes sure to free the
 exception object once it’s handled.
-6.4. Finally (doing things regardless of whether an exception
+## 6.4. Finally (doing things regardless of whether an exception
 occurred)
 Often you use try .. finally .. end construction to free an instance of some
 object, regardless of whether an exception occurred when using this object. The way
@@ -2264,7 +2191,7 @@ begin
 end;
 See the Section 6, “Exceptions” chapter for more in-depth description of exceptions
 including how to raise them and use try … except … end to catch them.
-6.5. How the exceptions are displayed by various libraries
+## 6.5. How the exceptions are displayed by various libraries
 • In case of Lazarus LCL, the exceptions raised during events (various
 callbacks assigned to OnXxx properties of LCL components) will be
 4
@@ -2283,8 +2210,8 @@ using Application.OnException .
 • Some other GUI libraries may do a similar thing to above.
 • In case of other applications, you can configure how the exception is displayed by
 assigning a global callback to OnHaltProgram .
-7. Run-time library
-7.1. Input/output using streams
+# 7. Run-time library
+## 7.1. Input/output using streams
 Modern programs should use TStream class and its many descendants to do input /
 output. It has many useful descendants, like TFileStream , TMemoryStream ,
 TStringStream .
@@ -2336,7 +2263,7 @@ including the Download function and the TCastleTextReader class, is on https://
 castle-engine.io/url .
 65
 Modern Object Pascal Introduction for Programmers
-7.2. Containers (lists, dictionaries) using generics
+## 7.2. Containers (lists, dictionaries) using generics
 The language and run-time library offer various flexible containers. There are a number
 of non-generic classes (like TList and TObjectList from the Contnrs unit),
 there are also dynamic arrays ( array of TMyType ). But to get the most flexibility
@@ -2569,7 +2496,7 @@ contents, which is often appropriate for records or method pointers). But the
 CastleGenericLists unit is deprecated since the engine version 6.3, as we advise
 using Generics.Collections instead.
 If you want to know more about the generics, see Section 8.4, “Generics”.
-7.3. Cloning: TPersistent.Assign
+## 7.3. Cloning: TPersistent.Assign
 Copying the class instances by a simple assignment operator copies the reference.
 var
  X, Y: TMyObject;
@@ -2741,8 +2668,8 @@ you don’t care about streaming, just change the visibility to public .
 See the Section 4.7, “Visibility specifiers”.
 76
 Modern Object Pascal Introduction for Programmers
-8. Various language features
-8.1. Local (nested) routines
+# 8. Various language features
+## 8.1. Local (nested) routines
 Inside a larger routine (function, procedure, method) you can define a helper routine.
 The local routine can freely access (read and write) all the parameters of a parent, and
 all the local variables of the parent that were declared above it. This is very powerful.
@@ -2781,7 +2708,7 @@ end;
 Local routines can go to any depth — which means that you can define a local routine
 within another local routine. So you can go wild (but please don’t go too wild, or the
 code will get unreadable:).
-8.2. Callbacks (aka events, aka pointers to functions, aka
+## 8.2. Callbacks (aka events, aka pointers to functions, aka
 procedural variables)
 They allow to call a function indirectly, through to a variable. The variable can be
 assigned at runtime to point to any function with matching parameter types and return
@@ -2899,7 +2826,7 @@ begin
 end.
 • A (possibly) local routine: declare with is nested at the end, and make sure to
 use {$modeswitch nestedprocvars} directive for the code. These go handin-hand with Section 8.1, “Local (nested) routines”.
-8.3. Anonymous functions
+## 8.3. Anonymous functions
 Delphi and new FPC versions (>= 3.3.1) support:
 • anonymous functions (define function implementation right when you assign it to a
 variable or pass as an argument),
@@ -3009,7 +2936,7 @@ Anonymous_Methods_in_Delphi
 FPC_New_Features_Trunk#Support_for_Function_References_and_Anonymous_Functions
 To get FPC 3.3.1, we recommend to use FpcUpDeluxe: https://castle-engine.io/
 fpcupdeluxe .
-8.4. Generics
+## 8.4. Generics
 A powerful feature of any modern language. The definition of something (typically, of
 a class) can be parameterized with another type. The most typical example is when
 you need to create a container (a list, dictionary, tree, graph…): you can define a list
@@ -3093,7 +3020,7 @@ begin
 end.
 See also the Section 7.2, “Containers (lists, dictionaries) using generics” about
 important standard classes using generics.
-8.5. Overloading
+## 8.5. Overloading
 Methods (and global functions and procedures) with the same name are allowed, as
 long as they have different parameters. At compile time, the compiler detects which
 one you want to use, knowing the parameters you pass.
@@ -3104,7 +3031,7 @@ Foo(Integer) and Foo(string) , and it descends from a class with method
 Foo(Float) , then the users of your new class will not be able to access the method
 Foo(Float) easily (they still can --- if they typecast the class to its ancestor type).
 To overcome this, use the overload keyword.
-8.6. Preprocessor
+## 8.6. Preprocessor
 You can use simple preprocessor directives for
 86
 Modern Object Pascal Introduction for Programmers
@@ -3182,14 +3109,14 @@ Now you can include this file using {$I myconfig.inc} in all your sources.
 it a single unit as far as the language rules are concerned. Do not overuse this
 technique — your first instinct should be to split a single unit into multiple units, not to
 split a single unit into multiple include files. Nevertheless, this is a useful technique.
-1. It allows to avoid "exploding" the number of units, while still keeping your
+# 1. It allows to avoid "exploding" the number of units, while still keeping your
 source code files short. For example, it may be better to have a single unit with
 "commonly used UI controls" than to create one unit for each UI control class,
 as the latter approach would make the typical "uses" clause long (since a typical
 UI code will depend on a couple of UI classes). But placing all these UI classes
 in a single myunit.pas file would make it a long file, unhandy to navigate, so
 splitting it into multiple include files may make sense.
-2. It allows to have a cross-platform unit interface with platform-dependent
+# 2. It allows to have a cross-platform unit interface with platform-dependent
 implementation easily. Basically you can do
 {$ifdef UNIX} {$I my_unix_implementation.inc} {$endif}
 {$ifdef MSWINDOWS} {$I my_windows_implementation.inc} {$endif}
@@ -3201,7 +3128,7 @@ Fi command-line option of FPC to include some subdirectories only for
 specific platforms. Then you can have many version of include file {$I
 my_platform_specific_implementation.inc} and you simply include
 them, letting the compiler find the correct version.
-8.7. Records
+## 8.7. Records
 A record is just a container for other variables. It’s like a much, much simplified class:
 there is no inheritance or virtual methods. It is like a structure in C-like languages.
 If you use the {$modeswitch advancedrecords} directive, records can have
@@ -3262,7 +3189,7 @@ being aware of their memory representation).
 They allows to treat the same memory piece as a different type, depending on your
 needs. As such, this allows for greater memory efficiency in some cases. And it
 allows for more dirty, low-level unsafe tricks:)
-8.8. Variant records and related concepts
+## 8.8. Variant records and related concepts
 The concept variant may refer to 3 distinct (though, deep down related) things in Pascal:
 Variant records
 Variant records allow to define a section at the end of your record where the same
@@ -3389,7 +3316,7 @@ begin
 end.
 94
 Modern Object Pascal Introduction for Programmers
-8.9. Old-style objects
+## 8.9. Old-style objects
 In the old days, Turbo Pascal introduced another syntax for class-like functionality,
 using the object keyword. It’s somewhat of a blend between the concept of a
 record and a modern class .
@@ -3406,7 +3333,7 @@ It’s discouraged to use the old-style objects in most cases. Modern classes pr
 much more functionality. And when needed, records (including advanced records) can
 be used for performance. These concepts are usually a better idea than old-style
 objects.
-8.10. Pointers
+## 8.10. Pointers
 You can create a pointer to any other type. The pointer to type TMyRecord is declared
 as ^TMyRecord , and by convention is called PMyRecord . This is a traditional
 example of a linked list of integers using records:
@@ -3438,7 +3365,7 @@ type
  Value: Integer;
  Next: TMyClass;
  end;
-8.11. Operator overloading
+## 8.11. Operator overloading
 You can override the meaning of many language operators, for example to allow
 addition and multiplication of your custom types.
 Both FPC and Delphi support overloading operators by defining class operator
@@ -3638,8 +3565,8 @@ begin
  FreeAndNil(L);
  end;
 end.
-9. Advanced classes features
-9.1. Private and strict private
+# 9. Advanced classes features
+## 9.1. Private and strict private
 The private visibility specifier means that the field (or method) is not accessible
 outside of this class. But it allows an exception: all the code defined in the same unit can
 break this, and access private fields and methods. A C++ programmer would say that
@@ -3652,7 +3579,7 @@ with each other), it’s safer to use strict private . It means that the field (
 is not accessible outside of this class — period. No exceptions.
 In a similar manner, there’s protected visibility (visible to descendants, or friends in
 the same unit) and strict protected (visible to descendants, period).
-9.2. More stuff inside classes and nested classes
+## 9.2. More stuff inside classes and nested classes
 You can open a section of constants ( const ) or types ( type ) within a class. This
 way, you can even define a class within a class. The visibility specifiers work as always,
 in particular the nested class can be private (not visible to the outside world), which
@@ -3693,7 +3620,7 @@ end;
 procedure TMyClass.TInternalClass.DoSomething;
 begin
 end;
-9.3. Class methods
+## 9.3. Class methods
 These are methods you can call having a class reference ( TMyClass ), not necessarily
 a class instance.
 type
@@ -3722,7 +3649,7 @@ normal method. This is a useful feature to "chain" constructors, when one constr
 constructor (e.g. parameter-less).
 103
 Modern Object Pascal Introduction for Programmers
-9.4. Class references
+## 9.4. Class references
 Class reference allows you to choose the class at runtime, for example to call a class
 method or constructor without knowing the exact class at compile-time. It is a type
 declared as class of TMyClass .
@@ -3807,7 +3734,7 @@ begin
  Result := TMyClassRef(ClassType).Create(AOwner);
  Result.Assign(Self);
 end;
-9.5. Static class methods
+## 9.5. Static class methods
 To understand the static class methods, you have to understand how the normal class
 methods (described in the previous sections) work. Internally, normal class methods
 receive a class reference of their class (it is passed through a hidden, implicitly added
@@ -3871,7 +3798,7 @@ var
 begin
  Callback := @TMyClass.Foo;
 end.
-9.6. Class properties and variables
+## 9.6. Class properties and variables
 A class property is a property that can be accessed through a class reference (it does
 not need a class instance).
 It is similar to a regular property (see Section 4.5, “Properties”), but all classes access
@@ -3910,7 +3837,7 @@ begin
  TMyClass.MyProperty := 123;
  Writeln('TMyClass.MyProperty is now ', TMyClass.MyProperty);
 end.
-9.7. Class helpers
+## 9.7. Class helpers
 The method is just a procedure or function inside a class. From the outside of the
 class, you call it with a special syntax MyInstance.MyMethod(…) . After a while you
 grow accustomed to thinking that if I want to make action Action on instance X, I write
@@ -3957,7 +3884,7 @@ The more general concept is "type helper". Using them you can add
 methods even to primitive types, like integers or enums. You can
 also add "record helpers" to (you guessed it…) records. See http://
 lists.freepascal.org/fpc-announce/2013-February/000587.html .
-9.8. Should constructors and destructors be virtual?
+## 9.8. Should constructors and destructors be virtual?
 The answer is actually different for constructors and destructors, and it also depends
 on whether you are using TObject or TComponent as the ancestor class.
 Destructors
@@ -4052,7 +3979,7 @@ constructor in descendants should generally use the same parameters and be decla
 with override (unless you really know what’s going on, i.e. you understand why
 ancestor constructor was virtual and this reason doesn’t apply to your descendant
 class).
-9.9. An exception in constructor
+## 9.9. An exception in constructor
 What happens if an exception happens during a constructor? The line
 X := TMyClass.Create;
 does not finish execution in this case, variable X is not assigned, so who will clean up
@@ -4110,7 +4037,7 @@ begin
 end.
 114
 Modern Object Pascal Introduction for Programmers
-10. Interfaces
+# 10. Interfaces
 An interface declares an API, much like a class, but it does not define the
 implementation. A class can implement many interfaces, but it can only have one
 ancestor class. By convention, we start interface type names with letter I , like
@@ -4188,7 +4115,7 @@ begin
 end.
 116
 Modern Object Pascal Introduction for Programmers
-10.1. Interfaces GUIDs
+## 10.1. Interfaces GUIDs
 GUIDs are the seemingly random characters ['{ABCD1234-…}'] that you see
 placed at every interface definition. Yes, they are just random. Unfortunately, they are
 necessary.
@@ -4215,14 +4142,14 @@ begin
  CreateGUID(MyGuid);
  WriteLn('[''' + GUIDToString(MyGuid) + ''']');
 end.
-10.2. Typecasting interfaces
+## 10.2. Typecasting interfaces
 Suppose we have a procedure with the following signature:
 procedure UseThroughInterface(I: IMyInterface);
 When calling it with a variable InterfacedVariable which is not exactly of type
 IMyInterface , we have to typecast. There are a couple of options to choose from:
 117
 Modern Object Pascal Introduction for Programmers
-1. Casting using the as operator:
+# 1. Casting using the as operator:
 UseThroughInterface(InterfacedVariable as IMyInterface);
 If executed, it would make a run-time check and raise an exception if
 InterfacedVariable does not implement IMyInterface .
@@ -4231,7 +4158,7 @@ InterfacedVariable is declared as a class instance (like TSomeClass )
 or interface (like ISomeInterface ). However, casting an interface to another
 interface this way is not allowed under {$interfaces corba} - we will cover
 that topic later.
-2. Explicit typecasting:
+# 2. Explicit typecasting:
 UseThroughInterface(IMyInterface(InterfacedVariable));
 Usually, such typecasting syntax indicates an unsafe, unchecked typecast. Bad
 things will happen if you cast to an incorrect interface. And that’s true, if you cast a
@@ -4240,7 +4167,7 @@ There is a small exception here: if InterfacedVariable is declared as a class
 (like TSomeClass ), then this is a typecast that must be valid at compile-time. So
 casting a class to an interface this way is a safe, fast (checked at compile-time)
 typecast.
-3. Implicit typecasting:
+# 3. Implicit typecasting:
 UseThroughInterface(InterfacedVariable);
 In this case, the typecast must be valid at compile-time. This will compile only if
 the type of InterfacedVariable (either class or an interface) is implementing
@@ -4337,7 +4264,7 @@ Modern Object Pascal Introduction for Programmers
  // UseInterface3(MyClass as IMyInterface3);
  Writeln('Finished');
 end.
-10.3. CORBA and COM types of interfaces
+## 10.3. CORBA and COM types of interfaces
 This section is only relevant for FPC. Delphi has only COM
 interfaces.
 Why are the interfaces (presented above) called "CORBA"?
@@ -4420,11 +4347,11 @@ you need to use COM interfaces if your code must be compatible with Delphi.
 Can we have reference-counting with CORBA interfaces?
 Yeah. Just add _AddRef / _ReleaseRef methods. There’s no need to descend
 from the IUnknown interface. Although in most cases, if you want referencecounting with your interfaces, you may as well just use COM interfaces.
-10.4. Reference-counted (COM) interfaces
+## 10.4. Reference-counted (COM) interfaces
 The COM interfaces bring two additional features:
-1. integration with COM (a technology from Windows, also available on Unix through
+# 1. integration with COM (a technology from Windows, also available on Unix through
 XPCOM, used by Mozilla),
-2. reference counting (which gives you automatic destruction when all the interface
+# 2. reference counting (which gives you automatic destruction when all the interface
 references go out of scope).
 When using COM interfaces, you need to be aware of their automatic destruction
 mechanism and relation to COM technology.
@@ -4514,7 +4441,7 @@ Modern Object Pascal Introduction for Programmers
  FreeAndNil(C3);
  end;
 end.
-10.5. Using COM interfaces with reference-counting disabled
+## 10.5. Using COM interfaces with reference-counting disabled
 As mentioned in the previous section, your class can descend from
 TComponent (or a similar class like TNonRefCountedInterfacedObject and
 TNonRefCountedInterfacedPersistent ) which disables reference-counting for
@@ -4597,7 +4524,7 @@ begin
  FreeAndNil(C3);
  end;
 end.
-11. About this document
+# 11. About this document
 Copyright Michalis Kamburelis.
 The source code of this document is in AsciiDoc on https://github.com/modernpascal/modern-pascal-introduction. Suggestions for corrections and additions, and
 patches and pull requests, are always very welcome:) You can reach me through
